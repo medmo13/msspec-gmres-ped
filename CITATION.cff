@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite the paper."
-title: "Data and code for: Tree-preconditioned GMRES for the multiple scattering equations of photoelectron diffraction"
+title: "Data and code for: Converged multiple-scattering photoelectron diffraction beyond the memory limit of matrix inversion"
 authors:
   - family-names: Benaissa
     given-names: Mohammed

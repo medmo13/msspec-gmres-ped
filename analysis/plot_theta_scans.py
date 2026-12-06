@@ -20,8 +20,8 @@ from evaluate import metrics  # noqa: E402
 from extra_metrics import measures  # noqa: E402
 from cluster_ase import draw  # noqa: E402
 
-RUN = ROOT / 'runs' / 'e16_timing'
-CASES = ['H11', 'H10', 'H08', 'L45']
+RUN = ROOT / 'runs' / 'p100'
+CASES = ['L22', 'L14', 'H01']
 METHODS = ['lu', 'gmres', 'series1', 'series2', 'series3']
 LABEL = {'lu': 'LU (reference)', 'gmres': 'GMRES, tol 1e-2', 'series1': 'Series 1',
          'series2': 'Series 2', 'series3': 'Series 3'}

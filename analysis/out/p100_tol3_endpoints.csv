@@ -1,0 +1,31 @@
+endpoint,method,stratum,what,k,n,rate,lo,hi,excluded,note
+P1,gmres,all,pass,99,100,0.99,0.9455138032509935,0.9982325679553905,0,
+P2,gmres,all,method_failure,1,100,0.01,0.0017674320446096452,0.05448619674900669,0,none_available=1
+P3,series1,all,pass,0,0,nan,nan,nan,0,
+P3,series1,all,diverged,0,0,nan,nan,nan,0,
+P3,series2,all,pass,0,0,nan,nan,nan,0,
+P3,series2,all,diverged,0,0,nan,nan,nan,0,
+P3,series3,all,pass,0,0,nan,nan,nan,0,
+P3,series3,all,diverged,0,0,nan,nan,nan,0,
+P1,gmres,high,pass,49,50,0.98,0.8950455630610349,0.9964607407674954,0,
+P2,gmres,high,method_failure,1,50,0.02,0.003539259232504602,0.10495443693896496,0,none_available=1
+P3,series1,high,pass,0,0,nan,nan,nan,0,
+P3,series1,high,diverged,0,0,nan,nan,nan,0,
+P3,series2,high,pass,0,0,nan,nan,nan,0,
+P3,series2,high,diverged,0,0,nan,nan,nan,0,
+P3,series3,high,pass,0,0,nan,nan,nan,0,
+P3,series3,high,diverged,0,0,nan,nan,nan,0,
+P1,gmres,low,pass,50,50,1.0,0.9286523998213857,0.9999999999999999,0,
+P2,gmres,low,method_failure,0,50,0.0,0.0,0.07134760017861413,0,
+P3,series1,low,pass,0,0,nan,nan,nan,0,
+P3,series1,low,diverged,0,0,nan,nan,nan,0,
+P3,series2,low,pass,0,0,nan,nan,nan,0,
+P3,series2,low,diverged,0,0,nan,nan,nan,0,
+P3,series3,low,pass,0,0,nan,nan,nan,0,
+P3,series3,low,diverged,0,0,nan,nan,nan,0,
+S1,gmres,all,median_eps_2,,99,0.000628558715645786,0.000537546653575189,0.000800498077502649,,"bootstrap by material, 10000 resamples, seed 20261030"
+S1,gmres,all,median_eps_inf,,99,0.004745331698685748,0.00382627332324761,0.005573613673411678,,"bootstrap by material, 10000 resamples, seed 20261030"
+S1,gmres,high,median_eps_2,,49,0.0010150613546495546,0.0008053561160807288,0.001109684371903258,,"bootstrap by material, 10000 resamples, seed 20261030"
+S1,gmres,high,median_eps_inf,,49,0.0057148016858955195,0.004764026308011966,0.0071439939169952865,,"bootstrap by material, 10000 resamples, seed 20261030"
+S1,gmres,low,median_eps_2,,50,0.0003807799653736417,0.0003334756658083566,0.0004611282677386308,,"bootstrap by material, 10000 resamples, seed 20261030"
+S1,gmres,low,median_eps_inf,,50,0.002561112391007068,0.002175032956943248,0.00457177355176869,,"bootstrap by material, 10000 resamples, seed 20261030"

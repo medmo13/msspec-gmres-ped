@@ -7,7 +7,7 @@ at once, whatever the outcome:
     <out>/<set>/<case>/<method>_<rep>/log.txt     full stdout and stderr (git-ignored)
 and appends the row to <out>/<set>/rows.csv. A run whose row.json exists is skipped.
 
-Methods: lu | gmres | nopre (GMRES with M = I, D40) | k0..k4 (GMRES stopped after exactly k steps, E16) | series1..series8.
+Methods: lu | gmres | nopre (GMRES with M = I, D40) | k0..k4 (GMRES stopped after exactly k steps, E16) | nk1..nk4 (the same with M = I) | series1..series8.
 Gates, all recorded in the row:
   - the 1-minute load average must be <= --max-load at the start of each run (refuse, or wait
     up to --wait-load minutes);
@@ -109,7 +109,7 @@ def parse_scan(text):
 
 
 def valid_method(m):
-    return m in ('lu', 'gmres', 'nopre') or re.fullmatch(r'k[0-9]+', m) or re.fullmatch(r'series[1-8]', m)
+    return m in ('lu', 'gmres', 'nopre') or re.fullmatch(r'n?k[0-9]+', m) or re.fullmatch(r'series[1-8]', m)
 
 
 def lu_decision(pred, mi):
@@ -134,7 +134,7 @@ def run_env(method, k):
     for v in ('MSSPEC_TREE_STOP_AFTER', 'MSSPEC_TREE_ITER_DUMP', 'MSSPEC_FALLBACK_DENSE',
               'MSSPEC_DEBYE_QD', 'MSSPEC_TREE_NOPRECOND'):
         env.pop(v, None)
-    if method == 'nopre':
+    if method == 'nopre' or re.fullmatch(r'nk[0-9]+', method):
         env['MSSPEC_TREE_NOPRECOND'] = '1'      # M = I: GMRES without the tree preconditioner (D40)
     if method in ('gmres', 'nopre') or k is not None:
         env.update(OMP_NUM_THREADS=str(THREADS), MSSPEC_TREE_ACTION_THREADS=str(THREADS),
@@ -185,7 +185,7 @@ def one_run(a, case, method, rep, order_pos, set_dir, scan, src_hash, git_head):
     run_dir.mkdir(parents=True, exist_ok=True)
     wait_for_load(a.max_load, a.wait_load)
     mi = meminfo()
-    k = int(method[1:]) if re.fullmatch(r'k[0-9]+', method) else None
+    k = int(method.lstrip('n')[1:]) if re.fullmatch(r'n?k[0-9]+', method) else None
     pred = a.lu_mib_per_atom2 * int(case['natoms']) ** 2
     row = {f: '' for f in FIELDS}
     row.update({'set': a.set, 'case': case['mat_id'], 'run_tag': case['run_tag'],

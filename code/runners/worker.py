@@ -32,7 +32,7 @@ assert len(atoms) == int(case['natoms']) and atoms.absorber == int(case['absorbe
 t0 = time.time()
 if method == 'lu':
     calc = MSSPEC(spectroscopy='PED', algorithm='inversion', folder=cfg['folder'], txt=None)
-elif method in ('gmres', 'nopre') or (method[0] == 'k' and method[1:].isdigit()):
+elif method in ('gmres', 'nopre') or (method.lstrip('n')[:1] == 'k' and method.lstrip('n')[1:].isdigit()):
     calc = MSSPEC(spectroscopy='PED', algorithm='gmres', folder=cfg['folder'], txt=None)
     calc.calculation_parameters.set_parameter('linear_solver_tolerance', cfg['tol'])
     calc.calculation_parameters.set_parameter('linear_solver_max_iterations', cfg['cap'])

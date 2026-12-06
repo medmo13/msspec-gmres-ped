@@ -35,7 +35,7 @@ H17,gmres,0,99,method_failure,False,none_available,,,,,,,
 H17,lu,0,0,reference,,,,,,,,,
 H18,gmres,0,99,method_failure,False,none_available,,,,,,,
 H18,lu,0,0,reference,,,,,,,,,
-H19,gmres,0,0,no_reference,,,,,,,,,
+H19,gmres,0,0,ok,True,,180,0,,1.3995395831564646e-06,9.480739876949477e-06,9.480739876949477e-06,2.0119763012972853e-12
 H19,lu,0,,lu_not_run,,"low_ram (17354 MiB free, need 17682)",,,,,,,
 H20,gmres,0,0,ok,True,,180,0,,1.1564528797228697e-06,7.648476041198907e-06,7.648476041198907e-06,1.3769808505885917e-12
 H20,lu,0,0,reference,,,,,,,,,
@@ -71,7 +71,7 @@ H35,gmres,0,99,method_failure,False,none_available,,,,,,,
 H35,lu,0,0,reference,,,,,,,,,
 H36,gmres,0,99,method_failure,False,none_available,,,,,,,
 H36,lu,0,0,reference,,,,,,,,,
-H37,gmres,0,0,no_reference,,,,,,,,,
+H37,gmres,0,0,ok,True,,180,0,,3.48314099849452e-06,2.4408699260440825e-05,2.7488008356310505e-05,1.5140432994323039e-12
 H37,lu,0,,lu_not_run,,"low_ram (17255 MiB free, need 17880)",,,,,,,
 H38,gmres,0,0,ok,True,,180,0,,1.0094108347290437e-06,8.802506953989297e-06,8.802506953989297e-06,8.765869539239763e-23
 H38,lu,0,0,reference,,,,,,,,,
@@ -95,7 +95,7 @@ H47,gmres,0,99,method_failure,False,none_available,,,,,,,
 H47,lu,0,0,reference,,,,,,,,,
 H48,gmres,0,0,ok,True,,180,0,,1.6904562060148433e-06,9.416018530786154e-06,9.416018530786154e-06,1.200106506742453e-12
 H48,lu,0,0,reference,,,,,,,,,
-H49,gmres,0,99,no_reference,,none_available,,,,,,,
+H49,gmres,0,99,method_failure,False,none_available,,,,,,,
 H49,lu,0,,lu_not_run,,"low_ram (17363 MiB free, need 17682)",,,,,,,
 H50,gmres,0,0,ok,True,,180,0,,2.8840254828376204e-06,1.2029496325047855e-05,1.2029496325047855e-05,1.4096676613147246e-12
 H50,lu,0,0,reference,,,,,,,,,

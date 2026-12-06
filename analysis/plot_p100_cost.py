@@ -22,6 +22,7 @@ def rd(p):
 
 def main():
     p = {(r['case'], r['method']): r for r in rd('runs/p100/rows.csv')}
+    p.update({(r['case'], r['method']): r for r in rd('runs/p100_lu_excluded/rows.csv') if r['method'] == 'lu' and r['run_status'] == 'ok'})
     cap = {r['case']: r for r in rd('runs/p100_cap67/rows.csv') if r['method'] == 'gmres'}
     out = []
     for (c, m), r in sorted(p.items()):

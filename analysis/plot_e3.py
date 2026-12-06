@@ -5,6 +5,7 @@ eps_2 against step, C: eps_2 against residual with the y = x line,
 D: ratio eps_2 / residual per case (spread of the constant in Appendix B).
 Also writes analysis/out/<tag>_summary.csv with the numbers the paper quotes.
 """
+import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parent)); from evaluate import lu_path
 import csv, sys
 from pathlib import Path
 import numpy as np
@@ -63,7 +64,7 @@ axD.set_xlabel('cases, sorted'); axD.set_ylabel('eps_2 / residual at the stop');
 sdir = ROOT / 'runs' / tag
 omr = {}
 for c in cases:
-    ref = np.load(sdir / c / 'lu_0' / 'result.npz')['cross_section']
+    ref = np.load(lu_path(sdir / c) / 'result.npz')['cross_section']
     omr[c] = {k: 1 - np.corrcoef(np.load(sdir / c / ('k%d_0' % k) / 'result.npz')['cross_section'], ref)[0, 1]
               for k in steps if (sdir / c / ('k%d_0' % k) / 'result.npz').exists()}
     axE.plot(list(omr[c]), list(omr[c].values()), color=RED if strong[c] else BLUE, alpha=0.25, lw=0.8)

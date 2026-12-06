@@ -4,6 +4,7 @@ Reads analysis/out/{p100,p100_tol3,p100_tol6,p100_steps}_eval.csv (evaluate.py) 
 runs/<set>/rows.csv (wall time, peak memory). Settings with no LU reference are left out.
 Writes analysis/out/p100_variants.csv, analysis/out/p100_variants.npz, figures/p100_variants.png/.pdf.
 """
+import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parent)); from evaluate import lu_path
 import csv
 import sys
 from pathlib import Path
@@ -46,13 +47,13 @@ def main():
                 continue
             d = ROOT / 'runs' / s / r['case']
             om.append(1 - np.corrcoef(np.load(d / (m + '_0') / 'result.npz')['cross_section'],
-                                      np.load(d / 'lu_0' / 'result.npz')['cross_section'])[0, 1])
+                                      np.load(lu_path(d) / 'result.npz')['cross_section'])[0, 1])
         if extra and m == 'gmres':
             for r in csv.DictReader(open(ROOT / 'analysis/out' / ('%s_eval.csv' % extra))):
                 if r['method'] == m and r['status'] == 'ok' and r['case'] not in have:
                     d = ROOT / 'runs' / extra / r['case']
                     om.append(1 - np.corrcoef(np.load(d / 'gmres_0' / 'result.npz')['cross_section'],
-                                              np.load(d.parent.parent / s / r['case'] / 'lu_0' / 'result.npz')['cross_section'])[0, 1])
+                                              np.load(lu_path(d.parent.parent / s / r['case']) / 'result.npz')['cross_section'])[0, 1])
         om = np.array(om)
         wall = np.array([float(rows[r['case']]['wall_s']) for r in ev])
         rss = np.array([float(rows[r['case']]['peak_rss_mib']) for r in ev])

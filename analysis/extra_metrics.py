@@ -18,6 +18,7 @@ Label gmres_e6c67 is the same for tolerance 1e-6 (cap 30 where it converged, set
 Writes analysis/out/p100_extra_metrics.csv (one row per run) and p100_extra_summary.csv (median and quartiles
 per label). Usage: python analysis/extra_metrics.py [case ...]
 """
+import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parent)); from evaluate import lu_path
 import csv
 import json
 import sys
@@ -64,7 +65,7 @@ def main(only):
         for case in sorted(p for p in sd.iterdir() if p.is_dir()):
             if only and case.name not in only:
                 continue
-            ref, a = ok_run(case / 'lu_0'), ok_run(case / name)
+            ref, a = ok_run(lu_path(case)), ok_run(case / name)
             if ref is None or a is None or not np.all(np.isfinite(a['cross_section'])):
                 continue
             e, r, r2, p = measures(ref['theta'], ref['cross_section'], a['cross_section'])

@@ -1,0 +1,2 @@
+natoms,ke,eps2_gmres_vs_lu_fast_pct,eps2_gmres_vs_lu_nofast_pct,eps2_lu_nofast_vs_fast_pct,eps2_gmres_nofast_vs_fast_pct,eps2_spec_gmres_vs_lu_nofast_pct,eps2_spec_lu_nofast_vs_fast_pct,eps2_spec_gmres_nofast_vs_fast_pct
+54,50.0,2.938632,2.939225,2.106214e+00,2.102885e+00,2.938661,9.752678e-05,8.718739e-05

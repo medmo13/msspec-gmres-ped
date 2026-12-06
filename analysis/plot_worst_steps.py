@@ -3,6 +3,7 @@
 Reads runs/p100_e3/<case>/{lu_0,k1_0..k4_0}. For each k the cluster with the lowest r is taken (duplicates merged).
 Writes platform/work/worst_clusters.png and prints the plotted r values.
 """
+import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parent)); from evaluate import lu_path
 import json
 from pathlib import Path
 import numpy as np
@@ -17,12 +18,13 @@ COL = ['#CFE0F2', '#8DB5DE', '#3775BA', '#06294F']
 
 
 def load(c, m):
-    return np.load(R / c / m / 'result.npz'), json.loads((R / c / m / 'row.json').read_text())
+    d = lu_path(R / c) if m == 'lu_0' else R / c / m
+    return np.load(d / 'result.npz'), json.loads((d / 'row.json').read_text())
 
 
 r = {}
 for c in sorted(p.name for p in R.iterdir()):
-    if not (R / c / 'lu_0' / 'result.npz').exists():
+    if not (lu_path(R / c) / 'result.npz').exists():
         continue
     a = load(c, 'lu_0')[0]['cross_section']
     for k in KS:

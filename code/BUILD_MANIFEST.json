@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-06T21:52:05Z",
+  "generated_utc": "2026-12-04T10:55:05Z",
   "source_tree_sha256": "2198ac08c49685ea5a8c5e67452d42e4952959dcb3f1f1e90de12a9c1fa8ac95",
   "source_files_sha256": {
     "check_release.sh": "2d842973d5f4388e8c9bc31eab73035a8d86a5dc5e5ddffa0bbc4cee6b564a32",
@@ -278,7 +278,7 @@
     "msspec_gmres/src/msspec/spec/fortran/_eig_mi.so": "c6a78a23275929ad8c7e98dc2ad65f83611d5754b9d02f047497c09cdc392a46",
     "msspec_gmres/src/msspec/spec/fortran/_eig_pw.so": "6fe6f5fd3571cf7d87f9be3927b0490a0977b5b8068863504b4e4afa1ec8f9b3",
     "msspec_gmres/src/msspec/spec/fortran/_phd_ce_noso_nosp_nosym.so": "23c1df7fabe759dc04383617dc49d92e90a0dfaf3195ba1efd6ab6fe057d1614",
-    "msspec_gmres/src/msspec/spec/fortran/_phd_gm_noso_nosp_nosym.so": "91934e733db3056c7b66f82e950346aa4f6c8a90ae3826a6cc919fa47d2c49aa",
+    "msspec_gmres/src/msspec/spec/fortran/_phd_gm_noso_nosp_nosym.so": "1faabf556ce6b5db32e7841a0d2a3416d5f0e626668b16cb2481c377a74a6a6d",
     "msspec_gmres/src/msspec/spec/fortran/_phd_mi_noso_nosp_nosym.so": "010e8bea9734c6fd484fc03630e057634c3cfe67aff6a6b53c79d1d9746dac90",
     "msspec_gmres/src/msspec/spec/fortran/_phd_se_noso_nosp_nosym.so": "a813f982142f688cb916b76ec0f6145aab45128e1fd2a87d42a1ff1c266ae785"
   },
@@ -297,13 +297,13 @@
     "ase": "3.29.0"
   },
   "blas_lapack_link": [
-    "liblapack.so.3 => /usr/lib/x86_64-linux-gnu/liblapack.so.3 (0x00007fc27e600000)",
-    "libgfortran.so.5 => /usr/lib/x86_64-linux-gnu/libgfortran.so.5 (0x00007fc27e200000)",
-    "libopenblas.so.0 => /usr/lib/x86_64-linux-gnu/libopenblas.so.0 (0x00007fc27b920000)"
+    "liblapack.so.3 => /usr/lib/x86_64-linux-gnu/liblapack.so.3 (0x0000792f58600000)",
+    "libgfortran.so.5 => /usr/lib/x86_64-linux-gnu/libgfortran.so.5 (0x0000792f58200000)",
+    "libopenblas.so.0 => /usr/lib/x86_64-linux-gnu/libopenblas.so.0 (0x0000792f55920000)"
   ],
   "platform": {
-    "kernel": "7.0.0-42-generic",
-    "os": "Linux 7.0.0-42-generic x86_64",
+    "kernel": "7.0.0-44-generic",
+    "os": "Linux 7.0.0-44-generic x86_64",
     "model": "13th Gen Intel(R) Core(TM) i7-13700H",
     "logical_cpus": "20",
     "cpu_governor": "powersave"

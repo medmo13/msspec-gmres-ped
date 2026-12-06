@@ -80,6 +80,14 @@ def diverged(method, rec):
     return bool(rec.get('eps_2', 0.0) >= DIVERGED)
 
 
+def lu_path(case_dir):
+    """Dense-LU run of a case: its own lu_0, or the companion run in p100_lu_excluded."""
+    p = Path(case_dir) / 'lu_0'
+    if (p / 'result.npz').exists():
+        return p
+    return Path(case_dir).parents[1] / 'p100_lu_excluded' / Path(case_dir).name / 'lu_0'
+
+
 def load_run(d):
     row = json.loads((d / 'row.json').read_text())
     npz = d / 'result.npz'
@@ -94,6 +102,10 @@ def evaluate_set(set_dir):
         runs = {d.name: load_run(d) for d in sorted(case.iterdir())
                 if d.is_dir() and (d / 'row.json').exists() and not d.name.endswith('_w')}
         ref_row, ref_arr = runs.get('lu_0', (None, None))
+        if ref_arr is None:                      # dense LU of this case run in the companion set <name>_lu_excluded
+            alt = set_dir.parent / 'p100_lu_excluded' / case.name / 'lu_0'
+            if alt.exists() and (alt / 'row.json').exists():
+                ref_row, ref_arr = load_run(alt)
         ref_ok = ref_arr is not None and ref_row.get('error') in (0, '0', False, None, '')
         for name, (row, arr) in runs.items():
             method, rep = name.rsplit('_', 1)

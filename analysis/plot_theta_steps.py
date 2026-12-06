@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / 'analysis'))
 from extra_metrics import measures  # noqa: E402
 from cluster_ase import draw  # noqa: E402
 
-CASES = ['H11', 'H10', 'H08', 'L45']
+CASES = ['L22', 'L14', 'H01']
 G = [('GMRES, 1 step', 'p100_e3', 'k1_0', '#CFE0F2'), ('GMRES, 2 steps', 'p100_e3', 'k2_0', '#8DB5DE'),
      ('GMRES, 3 steps', 'p100_e3', 'k3_0', '#3775BA'), ('GMRES, 4 steps', 'p100_e3', 'k4_0', '#06294F')]
 S = [('Series, order 1', 'p100', 'series1_0', '#42949E'), ('Series, order 2', 'p100', 'series2_0', '#8BCF8B'),

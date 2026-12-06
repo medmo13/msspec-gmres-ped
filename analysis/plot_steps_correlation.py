@@ -4,6 +4,7 @@ Reads runs/p100_steps/<case>/k{1,2,3}_0, runs/p100/<case>/series{1,2,3}_0 and th
 (result.npz and row.json), for every cluster with a finite result. Clusters are split at rho = 1.
 Writes figures/steps_correlation.png/.pdf and analysis/out/steps_correlation.csv (case, rho, method, pearson).
 """
+import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parent)); from evaluate import lu_path
 import csv
 import json
 from pathlib import Path
@@ -25,7 +26,7 @@ plt.rcParams.update({'font.family': 'sans-serif', 'font.size': 10, 'axes.linewid
 def main():
     rows = []
     for sd in sorted((RUNS / 'p100_steps').iterdir()):
-        ref = RUNS / 'p100' / sd.name / 'lu_0'
+        ref = lu_path(RUNS / 'p100' / sd.name)
         if not (ref / 'result.npz').exists():
             continue
         rho = float(json.loads((ref / 'row.json').read_text())['rho'])

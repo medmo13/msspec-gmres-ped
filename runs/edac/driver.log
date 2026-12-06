@@ -1,0 +1,136 @@
+[2026-12-05T23:28:15Z] START Ag_d15_Gauss_n80
+[2026-12-05T23:28:21Z] OK Ag_d15_Gauss_n80 wall=6.08s rss=6.1MiB
+[2026-12-05T23:28:21Z] START Ag_d15_recursion_n80
+[2026-12-05T23:28:30Z] OK Ag_d15_recursion_n80 wall=8.11s rss=9.2MiB
+[2026-12-05T23:28:30Z] START Ag_d18_Gauss_n1
+[2026-12-05T23:28:31Z] OK Ag_d18_Gauss_n1 wall=0.22s rss=6.4MiB
+[2026-12-05T23:28:31Z] START Ag_d18_Jacobi_n1
+[2026-12-05T23:28:32Z] OK Ag_d18_Jacobi_n1 wall=0.10s rss=6.1MiB
+[2026-12-05T23:28:32Z] START Ag_d18_recursion_n1
+[2026-12-05T23:28:32Z] OK Ag_d18_recursion_n1 wall=0.10s rss=5.7MiB
+[2026-12-05T23:28:32Z] START Ag_d18_Gauss_n2
+[2026-12-05T23:28:34Z] OK Ag_d18_Gauss_n2 wall=0.54s rss=7.0MiB
+[2026-12-05T23:28:34Z] START Ag_d18_Jacobi_n2
+[2026-12-05T23:28:35Z] OK Ag_d18_Jacobi_n2 wall=0.41s rss=6.6MiB
+[2026-12-05T23:28:35Z] START Ag_d18_recursion_n2
+[2026-12-05T23:28:36Z] OK Ag_d18_recursion_n2 wall=0.58s rss=6.7MiB
+[2026-12-05T23:28:36Z] START Ag_d18_Gauss_n3
+[2026-12-05T23:28:38Z] OK Ag_d18_Gauss_n3 wall=0.94s rss=6.5MiB
+[2026-12-05T23:28:38Z] START Ag_d18_Jacobi_n3
+[2026-12-05T23:28:39Z] OK Ag_d18_Jacobi_n3 wall=0.76s rss=6.7MiB
+[2026-12-05T23:28:39Z] START Ag_d18_recursion_n3
+[2026-12-05T23:28:41Z] OK Ag_d18_recursion_n3 wall=0.86s rss=6.8MiB
+[2026-12-05T23:28:41Z] START Ag_d18_Gauss_n5
+[2026-12-05T23:28:43Z] OK Ag_d18_Gauss_n5 wall=1.69s rss=6.6MiB
+[2026-12-05T23:28:43Z] START Ag_d18_Jacobi_n5
+[2026-12-05T23:28:46Z] OK Ag_d18_Jacobi_n5 wall=1.60s rss=6.6MiB
+[2026-12-05T23:28:46Z] START Ag_d18_recursion_n5
+[2026-12-05T23:28:48Z] OK Ag_d18_recursion_n5 wall=1.55s rss=6.9MiB
+[2026-12-05T23:28:48Z] START Ag_d18_Gauss_n10
+[2026-12-05T23:28:53Z] OK Ag_d18_Gauss_n10 wall=3.95s rss=6.8MiB
+[2026-12-05T23:28:53Z] START Ag_d18_Jacobi_n10
+[2026-12-05T23:28:57Z] OK Ag_d18_Jacobi_n10 wall=3.47s rss=6.5MiB
+[2026-12-05T23:28:57Z] START Ag_d18_recursion_n10
+[2026-12-05T23:29:01Z] OK Ag_d18_recursion_n10 wall=3.32s rss=7.0MiB
+[2026-12-05T23:29:01Z] START Ag_d18_Gauss_n20
+[2026-12-05T23:29:08Z] OK Ag_d18_Gauss_n20 wall=6.54s rss=6.7MiB
+[2026-12-05T23:29:08Z] START Ag_d18_recursion_n20
+[2026-12-05T23:29:15Z] OK Ag_d18_recursion_n20 wall=6.33s rss=6.8MiB
+[2026-12-05T23:29:15Z] START Ag_d18_Gauss_n40
+[2026-12-05T23:29:37Z] OK Ag_d18_Gauss_n40 wall=20.41s rss=6.7MiB
+[2026-12-05T23:29:37Z] START Ag_d18_recursion_n40
+[2026-12-05T23:30:02Z] OK Ag_d18_recursion_n40 wall=23.51s rss=7.4MiB
+[2026-12-05T23:30:02Z] START Ag_d18_Gauss_n80
+[2026-12-05T23:30:33Z] OK Ag_d18_Gauss_n80 wall=30.89s rss=6.4MiB
+[2026-12-05T23:30:33Z] START Ag_d18_recursion_n80
+[2026-12-05T23:31:05Z] OK Ag_d18_recursion_n80 wall=31.28s rss=9.5MiB
+[2026-12-05T23:31:05Z] START Ag_d22_Gauss_n1
+[2026-12-05T23:31:08Z] OK Ag_d22_Gauss_n1 wall=1.52s rss=7.7MiB
+[2026-12-05T23:31:08Z] START Ag_d22_Jacobi_n1
+[2026-12-05T23:31:10Z] OK Ag_d22_Jacobi_n1 wall=0.44s rss=6.2MiB
+[2026-12-05T23:31:10Z] START Ag_d22_recursion_n1
+[2026-12-05T23:31:11Z] OK Ag_d22_recursion_n1 wall=0.26s rss=6.6MiB
+[2026-12-05T23:31:11Z] START Ag_d22_Gauss_n2
+[2026-12-05T23:31:14Z] OK Ag_d22_Gauss_n2 wall=1.88s rss=7.5MiB
+[2026-12-05T23:31:14Z] START Ag_d22_Jacobi_n2
+[2026-12-05T23:31:16Z] OK Ag_d22_Jacobi_n2 wall=1.28s rss=7.6MiB
+[2026-12-05T23:31:16Z] START Ag_d22_recursion_n2
+[2026-12-05T23:31:18Z] OK Ag_d22_recursion_n2 wall=1.36s rss=7.6MiB
+[2026-12-05T23:31:18Z] START Ag_d22_Gauss_n3
+[2026-12-05T23:31:24Z] OK Ag_d22_Gauss_n3 wall=5.15s rss=7.3MiB
+[2026-12-05T23:31:24Z] START Ag_d22_Jacobi_n3
+[2026-12-05T23:31:27Z] OK Ag_d22_Jacobi_n3 wall=2.60s rss=7.7MiB
+[2026-12-05T23:31:27Z] START Ag_d22_recursion_n3
+[2026-12-05T23:31:30Z] OK Ag_d22_recursion_n3 wall=2.71s rss=7.4MiB
+[2026-12-05T23:31:30Z] START Ag_d22_Gauss_n5
+[2026-12-05T23:31:38Z] OK Ag_d22_Gauss_n5 wall=7.34s rss=7.5MiB
+[2026-12-05T23:31:38Z] START Ag_d22_Jacobi_n5
+[2026-12-05T23:31:45Z] OK Ag_d22_Jacobi_n5 wall=5.62s rss=7.7MiB
+[2026-12-05T23:31:45Z] START Ag_d22_recursion_n5
+[2026-12-05T23:31:51Z] OK Ag_d22_recursion_n5 wall=5.14s rss=7.4MiB
+[2026-12-05T23:31:51Z] START Ag_d22_Gauss_n10
+[2026-12-05T23:32:04Z] OK Ag_d22_Gauss_n10 wall=12.08s rss=7.5MiB
+[2026-12-05T23:32:04Z] START Ag_d22_Jacobi_n10
+[2026-12-05T23:32:16Z] OK Ag_d22_Jacobi_n10 wall=11.28s rss=7.5MiB
+[2026-12-05T23:32:16Z] START Ag_d22_recursion_n10
+[2026-12-05T23:32:31Z] OK Ag_d22_recursion_n10 wall=15.03s rss=7.6MiB
+[2026-12-05T23:32:31Z] START Ag_d22_Gauss_n20
+[2026-12-05T23:32:57Z] OK Ag_d22_Gauss_n20 wall=25.07s rss=7.3MiB
+[2026-12-05T23:32:57Z] START Ag_d22_recursion_n20
+[2026-12-05T23:33:25Z] OK Ag_d22_recursion_n20 wall=27.24s rss=7.7MiB
+[2026-12-05T23:33:25Z] START Ag_d22_Gauss_n40
+[2026-12-05T23:34:18Z] OK Ag_d22_Gauss_n40 wall=51.88s rss=7.4MiB
+[2026-12-05T23:34:18Z] START Ag_d22_recursion_n40
+[2026-12-05T23:35:11Z] OK Ag_d22_recursion_n40 wall=52.54s rss=7.9MiB
+[2026-12-05T23:35:11Z] START Ag_d22_Gauss_n80
+[2026-12-05T23:37:33Z] OK Ag_d22_Gauss_n80 wall=140.79s rss=7.5MiB
+[2026-12-05T23:37:33Z] START Ag_d22_recursion_n80
+[2026-12-05T23:39:54Z] OK Ag_d22_recursion_n80 wall=139.59s rss=10.5MiB
+[2026-12-05T23:39:54Z] START Ag_d22_Gauss_n120
+[2026-12-05T23:43:33Z] OK Ag_d22_Gauss_n120 wall=217.30s rss=7.7MiB
+[2026-12-05T23:43:33Z] START Ag_d22_recursion_n120
+[2026-12-05T23:46:42Z] OK Ag_d22_recursion_n120 wall=188.08s rss=16.4MiB
+[2026-12-05T23:46:42Z] START Ag_d25_Gauss_n1
+[2026-12-05T23:46:45Z] OK Ag_d25_Gauss_n1 wall=1.93s rss=8.1MiB
+[2026-12-05T23:46:45Z] START Ag_d25_Jacobi_n1
+[2026-12-05T23:46:46Z] OK Ag_d25_Jacobi_n1 wall=0.37s rss=6.5MiB
+[2026-12-05T23:46:46Z] START Ag_d25_recursion_n1
+[2026-12-05T23:46:47Z] OK Ag_d25_recursion_n1 wall=0.38s rss=6.5MiB
+[2026-12-05T23:46:47Z] START Ag_d25_Gauss_n2
+[2026-12-05T23:46:55Z] OK Ag_d25_Gauss_n2 wall=6.88s rss=8.2MiB
+[2026-12-05T23:46:55Z] START Ag_d25_Jacobi_n2
+[2026-12-05T23:47:00Z] OK Ag_d25_Jacobi_n2 wall=4.23s rss=8.1MiB
+[2026-12-05T23:47:00Z] START Ag_d25_recursion_n2
+[2026-12-05T23:47:04Z] OK Ag_d25_recursion_n2 wall=3.37s rss=8.4MiB
+[2026-12-05T23:47:04Z] START Ag_d25_Gauss_n3
+[2026-12-05T23:47:14Z] OK Ag_d25_Gauss_n3 wall=9.28s rss=8.7MiB
+[2026-12-05T23:47:14Z] START Ag_d25_Jacobi_n3
+[2026-12-05T23:47:21Z] OK Ag_d25_Jacobi_n3 wall=5.61s rss=8.4MiB
+[2026-12-05T23:47:21Z] START Ag_d25_recursion_n3
+[2026-12-05T23:47:27Z] OK Ag_d25_recursion_n3 wall=5.72s rss=8.4MiB
+[2026-12-05T23:47:27Z] START Ag_d25_Gauss_n5
+[2026-12-05T23:47:41Z] OK Ag_d25_Gauss_n5 wall=12.99s rss=8.5MiB
+[2026-12-05T23:47:41Z] START Ag_d25_Jacobi_n5
+[2026-12-05T23:47:56Z] OK Ag_d25_Jacobi_n5 wall=14.83s rss=8.4MiB
+[2026-12-05T23:47:56Z] START Ag_d25_recursion_n5
+[2026-12-05T23:48:24Z] OK Ag_d25_recursion_n5 wall=25.83s rss=8.4MiB
+[2026-12-05T23:48:24Z] START Ag_d25_Gauss_n10
+[2026-12-05T23:49:40Z] OK Ag_d25_Gauss_n10 wall=74.24s rss=8.7MiB
+[2026-12-05T23:49:40Z] START Ag_d25_Jacobi_n10
+[2026-12-05T23:50:56Z] OK Ag_d25_Jacobi_n10 wall=74.29s rss=8.6MiB
+[2026-12-05T23:50:56Z] START Ag_d25_recursion_n10
+[2026-12-05T23:52:13Z] OK Ag_d25_recursion_n10 wall=76.41s rss=8.5MiB
+[2026-12-05T23:52:13Z] START Ag_d25_Gauss_n20
+[2026-12-05T23:53:53Z] OK Ag_d25_Gauss_n20 wall=98.36s rss=8.4MiB
+[2026-12-05T23:53:53Z] START Ag_d25_recursion_n20
+[2026-12-05T23:55:09Z] OK Ag_d25_recursion_n20 wall=74.97s rss=8.5MiB
+[2026-12-05T23:55:09Z] START Ag_d25_Gauss_n40
+[2026-12-05T23:57:38Z] OK Ag_d25_Gauss_n40 wall=148.00s rss=8.5MiB
+[2026-12-05T23:57:38Z] START Ag_d25_recursion_n40
+[2026-12-05T23:59:47Z] OK Ag_d25_recursion_n40 wall=128.32s rss=8.8MiB
+[2026-12-05T23:59:47Z] START Ag_d25_Gauss_n80
+[2026-12-06T00:00:42Z] START Ag_d22_recursion_n160
+[2026-12-06T00:04:13Z] OK Ag_d22_recursion_n160 wall=209.35s rss=28.2MiB
+[2026-12-06T00:04:13Z] START Ag_d18_exact
+[2026-12-06T00:21:02Z] OK Ag_d18_exact wall=1008.88s rss=1068.2MiB
+[2026-12-06T00:21:02Z] ALL DONE

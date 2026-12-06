@@ -1,0 +1,3 @@
+diameter,natoms,ke,lmax,rho_power,rho_dense,rho_dense_evfile,abs_diff,rel_diff_pct,wall_power_s,wall_dense_s
+9,14,50.0,8,0.819077,0.820331,0.820331,0.001254,0.1528,1.53,2.55
+15,54,50.0,8,1.433756,1.432909,1.432909,0.000847,0.0591,26.35,182.58

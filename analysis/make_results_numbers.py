@@ -135,15 +135,13 @@ put('LuCheckDirectSameMax', '%.1f\\times10^{-4}' % (1e4 * max(float(r['rel_cs'])
 import numpy as np
 for c in ('H17', 'L12', 'L34', 'H42', 'L43', 'L45'):
     d = ROOT / 'platform/work/perturb' / c
-    if not (d / 'base.npz').exists():   # scratch data of a private check, not part of this record
-        continue
     b, q = np.load(d / 'base.npz')['cross_section'], np.load(d / 'pert.npz')['cross_section']
     put('Pert%s' % word(c), '%.1e' % (np.linalg.norm(q - b) / np.linalg.norm(b)))
 
 # the four emitters of the theta-scan figure
 matv = {r['mat_id']: r for r in csv.DictReader(open(ROOT / 'platform/materials_v2.csv'))}
 ev = {(r['case'], r['method']): r for r in rows('p100_eval.csv')}
-for c in ('H11', 'H10', 'H08', 'L45'):
+for c in ('H11', 'H10', 'H08', 'L14', 'H01', 'L22'):
     put('Scan%sRho' % word(c), '%.2f' % float(matv[c]['rho']))
     for m, nm in (('gmres', 'Gmres'), ('series1', 'SeriesOne'), ('series2', 'SeriesTwo'), ('series3', 'SeriesThree')):
         put('Scan%s%sEpsTwo' % (word(c), nm), pct(ev[(c, m)]['eps_2']))
@@ -278,13 +276,13 @@ put('CostRerunN', str(len(_rr))); put('CostRerunWithFirstMin', '%.2f' % min(_rw)
 
 # Pearson correlation of the same comparisons, as 1 - r (analysis/extra_metrics.py, p100_extra_metrics.csv)
 _pe = {(r['case'], r['label']): r for r in csv.DictReader(open(OUT / 'p100_extra_metrics.csv')) if r['set'] == 'p100'}
-for c in ('H11', 'H10', 'H08', 'L45'):
+for c in ('H11', 'H10', 'H08', 'L14', 'H01', 'L22'):
     for lab, nm in (('gmres_e2', 'Gmres'), ('series1', 'SeriesOne'), ('series2', 'SeriesTwo'), ('series3', 'SeriesThree')):
         assert abs(float(_pe[(c, lab)]['eps_rel_pct']) - 100 * float(ev[(c, lab.replace('gmres_e2', 'gmres'))]['eps_2'])) < 1e-6, (c, lab)
         put('Scan%s%sOneMinusR' % (word(c), nm), f3(1 - float(_pe[(c, lab)]['pearson'])))
 
 # theta scans after 1 to 4 GMRES steps and series order 1 to 3 (analysis/plot_theta_steps.py)
-_cn = {'H11': 'HOneOne', 'H10': 'HOneZero', 'H08': 'HZeroEight', 'L45': 'LFourFive'}
+_cn = {'H11': 'HOneOne', 'H10': 'HOneZero', 'H08': 'HZeroEight', 'L14': 'LOneFour', 'H01': 'HZeroOne', 'L22': 'LTwoTwo'}
 _mn = {'GMRES, 1 step': 'GOne', 'GMRES, 2 steps': 'GTwo', 'GMRES, 3 steps': 'GThree', 'GMRES, 4 steps': 'GFour',
        'Series, order 1': 'SOne', 'Series, order 2': 'STwo', 'Series, order 3': 'SThree'}
 for _r in csv.DictReader(open(OUT / 'theta_scans_steps.csv')):
@@ -292,7 +290,7 @@ for _r in csv.DictReader(open(OUT / 'theta_scans_steps.csv')):
     put('Step%s%sOneMinusR' % (_cn[_r['case']], _mn[_r['method']]), f3(float(_r['one_minus_r'])))
 
 # large clusters, series against GMRES tol 1e-3 (analysis/plot_big.py)
-_bn = {'B01': 'BOne', 'B02': 'BTwo', 'B03': 'BThree', 'B04': 'BFour'}
+_bn = {'B01': 'BOne', 'B02': 'BTwo', 'B03': 'BThree', 'B04': 'BFour', 'B05': 'BFive', 'B06': 'BSix'}
 _bm = {'GMRES, tol 1e-3': 'G', 'Series, order 1': 'SOne', 'Series, order 2': 'STwo', 'Series, order 3': 'SThree'}
 for _r in csv.DictReader(open(OUT / 'big_clusters.csv')):
     put('Big%s%sEpsTwo' % (_bn[_r['case']], _bm[_r['method']]), f3(float(_r['eps2_pct'])))
@@ -317,8 +315,10 @@ put('CorrAllN', str(len(_ca['G1'])))
 put('CorrWeakN', str(len(_cr[('G1', False)])))
 put('CorrStrongN', str(len(_cr[('G1', True)])))
 
-# Stereographic maps of the four E16 emitters (analysis/out/maps_e16.csv, written by the map evaluation)
-_cn = {'H11': 'HOneOne', 'H10': 'HOneZero', 'H08': 'HZeroEight', 'L45': 'LFourFive'}
+# Stereographic maps of the six emitters (analysis/out/maps_e16.csv, written by the map evaluation)
+_cn = {'H11': 'HOneOne', 'H10': 'HOneZero', 'H08': 'HZeroEight', 'L14': 'LOneFour', 'H01': 'HZeroOne', 'L22': 'LTwoTwo'}
+for _c, _w in _cn.items():
+    put('Emit%sRho' % _w, '%.2f' % float(mat[_c]['rho'])); put('Emit%sAtoms' % _w, mat[_c]['natoms'])
 _mm = {'G1': 'GOne', 'G2': 'GTwo', 'G3': 'GThree', 'Gtol2': 'GTolTwo', 'Gtol3': 'GTolThree', 'S1': 'SOne', 'S2': 'STwo', 'S3': 'SThree'}
 for _r in csv.DictReader(open(OUT / 'maps_e16.csv')):
     put('Map%s%sEpsTwo' % (_cn[_r['case']], _mm[_r['method']]), f3(float(_r['eps2_pct'])))
@@ -344,9 +344,16 @@ put('SIMaterialsN', str(len({r['name'] for r in _si}))); put('SIStructuresN', st
 # numbers that the text used to type by hand (large clusters, SI selection pool, map ranges)
 import glob as _glob
 _bg = [json.loads(open(f).read()) for f in sorted(_glob.glob(str(ROOT / 'runs/big_ref/B0*/gmres_0/row.json')))]
+put('BigGEpsTwoMax', f3(max(float(r['eps2_pct']) for r in csv.DictReader(open(OUT / 'big_clusters.csv')) if r['method'].startswith('GMRES'))))
 put('BigGOneMinusRMax', f3(max(float(r['one_minus_r']) for r in csv.DictReader(open(OUT / 'big_clusters.csv')) if r['method'].startswith('GMRES'))))
+# large clusters with and without the tree (analysis/plot_big_nopre.py, D45)
+_nm = {'B01': 'BOne', 'B05': 'BFive', 'B06': 'BSix'}
+for _r in csv.DictReader(open(OUT / 'big_nopre.csv')):
+    _k = 'BigNo%s%s' % (_nm[_r['case']], 'Tree' if _r['preconditioner'] == 'tree' else 'None')
+    put(_k + 'StepsMin', _r['steps_min']); put(_k + 'StepsMax', _r['steps_max'])
+    put(_k + 'EpsTwo', f3(float(_r['eps2_pct']))); put(_k + 'EpsInf', f3(float(_r['epsinf_pct'])))
 put('BigAtomsMin', str(min(int(r['natoms']) for r in _bg))); put('BigAtomsMax', str(max(int(r['natoms']) for r in _bg)))
-_lu = list(csv.DictReader(open(ROOT / 'runs/big_lu/rows.csv')))      # measured dense LU (D39)
+_lu = [r for r in csv.DictReader(open(ROOT / 'runs/big_lu/rows.csv')) if r['peak_rss_mib']]      # measured dense LU (D39)
 put('BigLuGiBMin', '%.1f' % min(float(r['peak_rss_mib']) / 1024 for r in _lu)); put('BigLuGiBMax', '%.1f' % max(float(r['peak_rss_mib']) / 1024 for r in _lu))
 put('BigLuWallMin', '%.0f' % min(float(r['wall_s']) for r in _lu)); put('BigLuWallMax', '%.0f' % max(float(r['wall_s']) for r in _lu))
 # the three strong scatterers that the LU memory estimate had excluded (analysis/lu_new_refs.py)
@@ -365,7 +372,9 @@ _pool = [d.name for d in (ROOT / 'runs/p100').iterdir() if d.is_dir() and all((d
 put('SIPoolN', str(len([c for c in _pool if c not in ('H11', 'H10', 'H08', 'L45')])))
 put('SIRhoWeakMax', '%.2f' % max(float(r['rho']) for r in _si if float(r['rho']) < 1))
 put('SIRhoStrongMin', '%.2f' % min(float(r['rho']) for r in _si if float(r['rho']) >= 1))
-_g3 = [float(_r['eps2_pct']) for _r in csv.DictReader(open(OUT / 'maps_e16.csv')) if _r['method'] == 'G3' and _r['case'] != 'L45']
+_g3 = [float(_r['eps2_pct']) for _r in csv.DictReader(open(OUT / 'maps_e16.csv')) if _r['method'] == 'G3' and float(mat[_r['case']]['rho']) > 1]
+_gt = [float(_r['eps2_pct']) for _r in csv.DictReader(open(OUT / 'maps_e16.csv')) if _r['method'] == 'Gtol2']
+put('MapGTolTwoMin', f3(min(_gt))); put('MapGTolTwoMax', f3(max(_gt)))
 put('MapStrongGThreeMin', f3(min(_g3))); put('MapStrongGThreeMax', f3(max(_g3)))
 
 # energy scans of five clusters (analysis/plot_e17_scan.py, plot_e17_timing.py)

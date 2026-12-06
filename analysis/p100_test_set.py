@@ -47,27 +47,50 @@ def numbers():
 
 
 def figure(path):
-    ch, cl = '#d62728', '#1f77b4'
-    fig, ax = plt.subplots(1, 3, figsize=(15, 4.6))
+    plt.rcParams.update({
+        'font.family': 'sans-serif',
+        'font.sans-serif': ['DejaVu Sans', 'Arial', 'Helvetica'],
+        'mathtext.fontset': 'stixsans',
+        'font.size': 8.0,
+        'axes.titlesize': 8.5,
+        'axes.labelsize': 8.5,
+        'xtick.labelsize': 7.5,
+        'ytick.labelsize': 7.5,
+        'legend.fontsize': 7.0,
+        'axes.linewidth': 0.8,
+        'axes.spines.top': False,
+        'axes.spines.right': False,
+        'pdf.fonttype': 42,
+        'ps.fonttype': 42,
+    })
+    ch, cl = '#B64342', '#0F4D92'
+    fig, ax = plt.subplots(1, 3, figsize=(7.1, 2.55))
     a = ax[0]
     b = np.linspace(0, 3.4, 18)
-    a.hist(col(LOW, 'rho'), b, color=cl, alpha=.85, label='low (rho < 1)')
-    a.hist(col(HIGH, 'rho'), b, color=ch, alpha=.85, label='high (rho >= 1.2)')
-    a.axvline(1, color='k', ls=':')
-    a.set_title('Strength of scattering (rho)'); a.set_xlabel('rho'); a.set_ylabel('cases'); a.legend(fontsize=8)
+    a.hist(col(LOW, 'rho'), b, color=cl, alpha=0.85, label=r'Weak ($\rho < 1$)')
+    a.hist(col(HIGH, 'rho'), b, color=ch, alpha=0.85, label=r'Strong ($\rho \geq 1.2$)')
+    a.axvline(1.0, color='0.3', ls=':', lw=0.9)
+    a.set_title('(a) Scattering strength', loc='left', fontweight='bold')
+    a.set_xlabel(r'$\rho(\mathbf{K})$'); a.set_ylabel('Number of clusters')
+    a.legend(frameon=False, loc='upper right')
+
     a = ax[1]
-    a.scatter(col(LOW, 'ke'), col(LOW, 'rho'), c=cl, s=26, label='low')
-    a.scatter(col(HIGH, 'ke'), col(HIGH, 'rho'), c=ch, s=26, label='high')
-    a.axhline(1, color='k', ls=':'); a.set_xscale('log')
-    a.set_xlabel('electron kinetic energy (eV, log)'); a.set_ylabel('rho'); a.set_title('rho against energy')
+    a.scatter(col(LOW, 'ke'), col(LOW, 'rho'), c=cl, s=11, alpha=0.8, lw=0, label=r'Weak ($\rho < 1$)')
+    a.scatter(col(HIGH, 'ke'), col(HIGH, 'rho'), c=ch, s=11, alpha=0.8, lw=0, marker='s', label=r'Strong ($\rho \geq 1.2$)')
+    a.axhline(1.0, color='0.3', ls=':', lw=0.9); a.set_xscale('log')
+    a.set_xlabel('Kinetic energy (eV)'); a.set_ylabel(r'$\rho(\mathbf{K})$')
+    a.set_title(r'(b) $\rho(\mathbf{K})$ vs. energy', loc='left', fontweight='bold')
+
     a = ax[2]
-    a.scatter(col(LOW, 'natoms'), col(LOW, 'rho'), c=cl, s=26)
-    a.scatter(col(HIGH, 'natoms'), col(HIGH, 'rho'), c=ch, s=26)
-    a.axhline(1, color='k', ls=':'); a.set_xlabel('atoms in the cluster'); a.set_ylabel('rho')
-    a.set_title('rho against cluster size')
-    fig.suptitle('Test set: %d cases. Red: strong scatterers (rho > 1); blue: weak scatterers (rho < 1).' % len(ROWS), fontsize=11)
+    a.scatter(col(LOW, 'natoms'), col(LOW, 'rho'), c=cl, s=11, alpha=0.8, lw=0)
+    a.scatter(col(HIGH, 'natoms'), col(HIGH, 'rho'), c=ch, s=11, alpha=0.8, lw=0, marker='s')
+    a.axhline(1.0, color='0.3', ls=':', lw=0.9)
+    a.set_xlabel(r'Cluster size $N_{\mathrm{at}}$'); a.set_ylabel(r'$\rho(\mathbf{K})$')
+    a.set_title(r'(c) $\rho(\mathbf{K})$ vs. cluster size', loc='left', fontweight='bold')
+
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=300)
+    fig.savefig(path.with_suffix('.pdf'))
 
 
 if __name__ == '__main__':

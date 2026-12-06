@@ -20,8 +20,8 @@ sys.path.insert(0, str(ROOT / 'analysis'))
 from extra_metrics import measures  # noqa: E402
 from cluster_ase import draw  # noqa: E402
 
-CASES = ['B01', 'B02', 'B03', 'B04']
-SHOWN = ['B01', 'B03', 'B04']          # B02 (LiF at 787 eV) differs from B01 only in energy; it stays in the CSV, not in the figure
+CASES = ['B01', 'B02', 'B03', 'B04', 'B05', 'B06']
+SHOWN = ['B01', 'B05', 'B06']          # LiF (rho 0.56), S (rho 1.04), Ir (rho 2.24); B02 to B04 stay in the CSV, not in the figure
 M = [('GMRES, tol 1e-3', 'big', 'gmres_0', '#0F4D92'), ('Series, order 1', 'big', 'series1_0', '#42949E'),
      ('Series, order 2', 'big', 'series2_0', '#8BCF8B'), ('Series, order 3', 'big', 'series3_0', '#9A4D8E')]
 REF = '#B64342'
@@ -36,7 +36,7 @@ def load(s, c, m):
 
 def main():
     fig = plt.figure(figsize=(12, 3.9 * len(SHOWN)))
-    outer = fig.add_gridspec(len(SHOWN), 1, hspace=0.35, top=0.99, bottom=0.075)
+    outer = fig.add_gridspec(len(SHOWN), 1, hspace=0.35, top=0.99, bottom=0.095)
     table = []
     for c in CASES:                      # the CSV has every case
         ref, _ = load('big_lu', c, 'lu_0'); _, row = load('big_ref', c, 'gmres_0')
@@ -72,7 +72,7 @@ def main():
         a2r = a2.twinx(); a2r.spines['right'].set_visible(True)          # Pearson 1 - r on the right axis
         a2r.plot(np.arange(4), om, 'D', color='k', ms=4); a2r.set_yscale('log'); a2r.set_ylabel(r'$1-r$ (diamonds)')
         a2r.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    fig.legend(*handles, frameon=False, fontsize=8, ncol=5, loc='lower center', bbox_to_anchor=(0.5, 0.02))
+    fig.legend(*handles, frameon=False, fontsize=8, ncol=5, loc='lower center', bbox_to_anchor=(0.5, 0.03))
     fig.text(0.5, 0.0, 'G: GMRES, tolerance 1e-3.  S1 to S3: series of order 1 to 3.  Reference: dense LU.  Bars: $\\varepsilon_2$; diamonds: $1-r$ (Pearson).',
              ha='center', fontsize=9)
     fig.savefig(ROOT / 'figures/big_clusters.png', dpi=200, bbox_inches='tight'); fig.savefig(ROOT / 'figures/big_clusters.pdf', bbox_inches='tight')

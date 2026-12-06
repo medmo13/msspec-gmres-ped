@@ -13,6 +13,7 @@ stopping rule). Several right-hand sides (emitter channels) exist per energy; th
 worst one (largest relative residual). A right-hand side that stopped early keeps its last value.
 Usage: python analysis/e3_convergence.py --set-dir RUNS/e3 --dump-dir RUNS/e3_dump --tag e3
 """
+import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parent)); from evaluate import lu_path
 import argparse, csv, sys
 from pathlib import Path
 import numpy as np
@@ -64,12 +65,12 @@ def main():
     a = ap.parse_args()
     sd, dd = Path(a.set_dir), Path(a.dump_dir)
     rows = []
-    for cdir in sorted(p for p in sd.iterdir() if (p / 'lu_0' / 'result.npz').exists()):
+    for cdir in sorted(p for p in sd.iterdir() if (lu_path(p) / 'result.npz').exists()):
         c = cdir.name
         dump = dd / c / 'gmres_dump/calc/output/msspec_tree_iter.dat'
         if not dump.exists():
             continue
-        ref = np.load(cdir / 'lu_0/result.npz')['cross_section']
+        ref = np.load(lu_path(cdir) / 'result.npz')['cross_section']
         resid, norm0, last = read_dump(dump)
         print(c, 'dump rhs', len(norm0), 'steps per rhs', sorted(set(last.values())))
         for k in range(KMAX + 1):
