@@ -4,3 +4,7 @@ __pycache__/
 build/
 _venv/
 platform/work/
+
+# Documentation build and manuscript drafts
+site/
+paper/

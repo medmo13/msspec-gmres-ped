@@ -1,78 +1,86 @@
-# Data and code for "Converged multiple-scattering photoelectron diffraction beyond the memory limit of matrix inversion"
+<p align="center">
+  <img src="docs/assets/msspec-gmres-ped_banner.svg" alt="MSSPEC GMRES PED" width="100%"/>
+</p>
 
-Authors: Mohammed Benaissa, Keisuke Hatada, Didier Sébilleau.
-Archived release: https://doi.org/10.5281/zenodo.24024587 (all versions). Paper: <to be filled after acceptance>.
+<p align="center">
+[![Documentation](https://img.shields.io/badge/Docs-MkDocs_Material-indigo?logo=materialformkdocs)](https://medmo13.github.io/msspec-gmres-ped/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24024587.svg)](https://doi.org/10.5281/zenodo.24024587)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Fortran + Python](https://img.shields.io/badge/Stack-Fortran%20%7C%20OpenMP%20%7C%20Python-teal)](docs/installation.md)
+</p>
 
-This record holds the solver, the run scripts, the raw results of every run in the paper and the scripts that turn
-them into the numbers, tables and figures. It does not contain the paper text.
+<p align="center"><strong>[Documentation Site](https://medmo13.github.io/msspec-gmres-ped/) · [GitHub Wiki](https://github.com/medmo13/msspec-gmres-ped/wiki) · [Installation](#installation) · [Quickstart](#quickstart) · [Verification](#verification) · [Citation](#citation)</strong></p>
 
-## Contents
+---
 
-| Folder or file | What it is |
+## Overview
+
+`msspec-gmres-ped` provides the spanning-tree preconditioned GMRES multiple-scattering solver (`algorithm='gmres'`) inside `MsSpec` together with the full reproducible benchmark suite across 100 test clusters (`p100`), Ag(001) size scaling up to `1,053` atoms (`b1`), `EDAC` comparisons, and experimental $\mathrm{Sb\,4d}$/Ag(111) site determination (`sbag`).
+
+By pairing matrix-free GMRES Krylov iterations with an exact physics-informed spanning-tree preconditioner (`phd_gm_noso_nosp_nosym/axb_mat_ms_la.f`), the solver attains matrix-inversion accuracy while removing the $O(N^2 (\ell_{\max}+1)^4)$ memory ceiling and converging cases where perturbative series diverge.
+
+## Key Capabilities
+
+| Directory / Module | Role |
 |---|---|
-| `code/msspec_gmres/` | Modified copy of MsSpec. The GMRES solver and the spanning-tree preconditioner are in `src/msspec/spec/fortran/phd_gm_noso_nosp_nosym/axb_mat_ms_la.f` (built with `-fno-finite-math-only -fopenmp` in `phd_gm_noso_nosp_nosym.mk`, D44/D48); the Python switch is `algorithm='gmres'` in `src/msspec/calculator.py`. |
-| `code/runners/` | `run_set.py` runs one set of cases and writes one folder per run; `worker.py` is the single-run process. |
-| `code/tests/` | Regression test (`test_tree_gmres.py`), a check on Ag, Ni and Cu against dense LU (`material_check.py`) and the build manifest writer. |
-| `code/examples/gmres_ped_cu.py` | Smallest complete example of a GMRES calculation (Listing S4 of the paper). |
-| `code/BUILD.md`, `code/rebuild.sh`, `code/BUILD_MANIFEST.json` | How to build the Fortran extensions, and the source and binary hashes, compiler and BLAS link of the build that made the results. |
-| `platform/` | Case selection and benchmark drivers: the 100 test cases (`materials_100.csv`, `materials_v2.csv`, `e17_cases.csv`, `materials_big.csv`), the spectral-radius probe (`rho_probe.py`), size-scaling / EDAC / Sb-Ag drivers (`b1_driver.py`, `edac_driver.py`, `edac_run.py`, `sbag_run.py`, `size_*.py`), and validation checks (`check_rho_dense.py`, `check_nofastmath.py`). |
-| `data/inputs/` | Benchmark input tables, including digitized $\mathrm{Sb\,4d}$/Ag(111) experimental data (`sbag111_sb4d_azimuthal_cruguel1997.txt`). |
-| `runs/<set>/rows.csv` | One row per run (for runner-based sets): accuracy-relevant settings, steps, wall time, peak memory, status, load average, source hash. |
-| `runs/<set>/<case>/<method>_<rep>/` | `row.json` (the same row) and `result.npz` (arrays `theta`, `phi`, `cross_section`, `direct_signal`); dedicated sweeps (`b1`, `b1_ref`, `b1_diag`, `edac`, `sbag`, `sbag_dw`) store `.npz`, `.log`/`.json`, and summary CSVs directly per set. |
-| `analysis/` | `evaluate.py` (error metrics), `stats.py`, `make_numbers_cpc.py`, `make_results_numbers.py`, `size_convergence.py`, `equal_cost.py`, `plot_*.py`. `analysis/out/` holds the derived tables. |
-| `figures/` | The figures of the paper (PDF and PNG). |
-| `manuscript/` | Generated LaTeX macros and tables (`numbers_cpc.tex`, `tables_cpc.tex`, `numbers_results.tex`, `numbers_p100.tex`, `numbers.tex`) built from the CSV outputs; contains no paper prose. |
-| `PROTOCOL.md`, `DEVIATIONS.md`, `GRMES_MODULES.md` | Protocol of the study, dated changes to it, and a walk-through of the solver modules. |
+| `code/msspec_gmres/` | `MsSpec` integration exposing `algorithm='gmres'` and spanning-tree preconditioner |
+| `platform/` | 100-cluster selection (`materials_100.csv`, `materials_v2.csv`, `materials_big.csv`), spectral-radius probe (`rho_probe.py`), and `Ag(001)`/`EDAC`/`Sb-Ag` drivers |
+| `runs/` | Structured per-set CSV summaries (`rows.csv`) and wave-amplitude / cross-section archives (`result.npz`) |
+| `analysis/` | Error metrics (`evaluate.py`), statistical summaries, size-convergence analysis, and plotting scripts |
+| `PROTOCOL.md`, `DEVIATIONS.md`, `GRMES_MODULES.md` | Full study protocol, change log, and Fortran module documentation |
 
-Run sets used in the paper: `p100` (main 100-cluster test set: dense LU, GMRES at tolerance 1e-2, series orders 1 to 3), `p100_tol3`,
-`p100_tol6` (tolerances 1e-3 and 1e-6) and their cap-67 and cap-100 reruns, `p100_steps` and `nopre_steps` (GMRES stopped after fixed steps with and without spanning-tree preconditioning),
-`p100_e3` and `p100_e3_dump` (residual against error), `nopre_*` (no-preconditioner comparisons including `big_nopre` and `maps_nopre`), `series4`, `big*` (262--288 atom clusters including `B05` and `B06`),
-`e16_*` and `maps_e16*` (stereographic maps across six emitters including `H01`, `L14`, `L22`), `e17_*` (energy scans and timing),
-`b1`, `b1_ref`, and `b1_diag` (Ag(001) size scaling from 54 to 1053 atoms, high-accuracy references, and `-fopenmp` OpenMP threading verification), `edac` (EDAC inversion, recursion, Jacobi, and Gauss--Seidel comparison on Ag(001)), and `sbag` / `sbag_dw` (experimental $\mathrm{Sb\,4d}$/Ag(111) site-determination benchmark without and with Debye--Waller damping).
+## Installation
 
-## Reproduce
+```bash
+cd code
+python3 -m venv _venv && source _venv/bin/activate
+pip install numpy scipy ase
+./rebuild.sh
+```
 
-1. Build (needs Python, gfortran, LAPACK/BLAS; versions are in `code/BUILD.md`):
-   ```
-   cd code
-   python3 -m venv _venv && source _venv/bin/activate && pip install numpy scipy ase
-   ./rebuild.sh
-   PYTHONPATH=msspec_gmres/src python tests/test_tree_gmres.py     # expects PASS
-   ```
-2. Re-make the CPC macros, tables, and figures from the saved results (no solver run needed), from the top folder:
-   ```
-   python analysis/make_numbers_cpc.py
-   python analysis/plot_compact.py
-   python analysis/plot_b1.py
-   python analysis/plot_edac.py
-   python analysis/size_convergence.py
-   python analysis/equal_cost.py
-   python analysis/plot_sbag.py
-   ```
-   The output matches `manuscript/numbers_cpc.tex` and `manuscript/tables_cpc.tex` exactly. The remaining `analysis/plot_*.py` scripts reproduce the supplementary figures directly from the saved run sets and `analysis/out/` CSVs.
-3. Re-run a set of cases (hours; one process at a time, 8 threads; see `PROTOCOL.md` section 1 for the machine):
-   ```
-   cd code
-   python runners/run_set.py --set <name> --mat-ids <ids> --methods gmres --scan theta:-90:89:180 --tol 1e-2 --cap 67
-   ```
-   Cases are listed in `platform/materials_*.csv`. Wall times depend on the machine; the numbers of steps and the errors
-   do not.
+## Quickstart
 
-## Not included
+Run the minimal Copper example (`code/examples/gmres_ped_cu.py`) or regression test:
 
-- The run logs (`log.txt`) and the MsSpec working folders (`calc/`) of every run, because of their size (several GB); the
-  solver status lines that the paper uses are stored in `rows.csv`.
-- Runs that are small tests only (`*_test*`) and the pilot; none of them is cited as a result.
-- The compiled `.so` files and the virtual environment: build them with `rebuild.sh`.
-- MsSpec itself is the work of its authors (Sébilleau et al., Comput. Phys. Commun. 182, 2567, 2011). Only the changes of this study
-  are new; the unchanged parts keep their original licence.
+```bash
+PYTHONPATH=code/msspec_gmres/src python code/tests/test_tree_gmres.py
+PYTHONPATH=code/msspec_gmres/src python code/examples/gmres_ped_cu.py
+```
 
-## Licence
+## Verification & Macro/Figure Reproduction
 
-Everything in this repository is released under the GNU General Public License, version 3 or later (`LICENSE`). The
-MsSpec copy keeps its own GPL notice (`LICENSE_MsSpec.txt`).
+```bash
+# Verify solver regression check (expects PASS)
+PYTHONPATH=code/msspec_gmres/src python code/tests/test_tree_gmres.py
+
+# Reproduce derived tables and figures from archived runs
+python analysis/make_numbers_cpc.py
+python analysis/plot_compact.py
+python analysis/plot_b1.py
+python analysis/plot_edac.py
+python analysis/size_convergence.py
+python analysis/equal_cost.py
+python analysis/plot_sbag.py
+```
+
+## Documentation
+
+- **[Documentation Site](https://medmo13.github.io/msspec-gmres-ped/)** — Run sets, tree preconditioner overview, and reproduction commands
+- **[GitHub Wiki](https://github.com/medmo13/msspec-gmres-ped/wiki)** — Quick-reference topic index
+- **[Zenodo Archive](https://doi.org/10.5281/zenodo.24024587)** — Permanent code and dataset archive
 
 ## Citation
 
-Cite the paper and the archived release (DOI 10.5281/zenodo.24024587). `CITATION.cff` has the details.
+```bibtex
+@software{benaissa2026msspec_gmres_ped,
+  author  = {Benaissa, Mohammed and Hatada, Keisuke and S{\'e}billeau, Didier},
+  title   = {Data and code for: Converged multiple-scattering photoelectron diffraction beyond the memory limit of matrix inversion},
+  doi     = {10.5281/zenodo.24024587},
+  url     = {https://github.com/medmo13/msspec-gmres-ped},
+  license = {GPL-3.0-or-later}
+}
+```
 
+## License
+
+Distributed under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`). See [LICENSE](LICENSE) and [LICENSE_MsSpec.txt](LICENSE_MsSpec.txt).
